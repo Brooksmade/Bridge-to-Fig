@@ -110,6 +110,17 @@ export async function applyProperties(node: SceneNode, properties: NodePropertie
     (node as any).fills = convertPaints(properties.fills);
   }
 
+  // FigJam shapes and stickies keep their text in a sublayer; textCharacters sets it (an empty string clears it)
+  if ((properties as any).textCharacters !== undefined && node.type !== 'TEXT' && 'text' in node && (node as any).text) {
+    const sub = (node as any).text as TextSublayerNode;
+    // Every font in the existing text must be loaded before it can be replaced, not just the first
+    const fonts = sub.fontName === figma.mixed
+      ? sub.getRangeAllFontNames(0, sub.characters.length)
+      : [sub.fontName as FontName];
+    await Promise.all(fonts.map((f) => figma.loadFontAsync(f)));
+    sub.characters = String((properties as any).textCharacters);
+  }
+
   // Strokes
   if (properties.strokes !== undefined && 'strokes' in node) {
     (node as any).strokes = convertPaints(properties.strokes);
@@ -424,6 +435,13 @@ export function serializeNode(node: SceneNode, includeChildren = false): object 
       base.bottomLeftRadius = rectLike.bottomLeftRadius;
       base.bottomRightRadius = rectLike.bottomRightRadius;
     }
+  }
+
+  if ((node.type === 'SHAPE_WITH_TEXT' || node.type === 'STICKY') && (node as any).text) {
+    const sub = (node as any).text as TextSublayerNode;
+    base.textCharacters = sub.characters;
+    base.textFontSize = sub.fontSize;
+    base.textFills = sub.fills;
   }
 
   if (node.type === 'TEXT') {
