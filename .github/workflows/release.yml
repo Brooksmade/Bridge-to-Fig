@@ -267,10 +267,12 @@ jobs:
           # API key path is exported by the step above when APPLE_API_KEY_P8 is set.
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
           APPLE_API_KEY: ${{ secrets.APPLE_API_KEY_ID }}
-          # Blanked when an API key is configured, so only one auth path is ever live — having both
-          # set leaves which one Tauri picks up to chance.
-          APPLE_ID: ${{ secrets.APPLE_API_KEY_P8 != '' && '' || secrets.APPLE_ID }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_API_KEY_P8 != '' && '' || secrets.APPLE_PASSWORD }}
+          # Blanked when an API key is configured, so only one auth path is ever live. Tauri prefers
+          # APPLE_ID whenever it is set, so leaving it in place silently overrides the API key.
+          # The empty string must come last: Actions treats '' as false, so `cond && '' || x` always
+          # yields x.
+          APPLE_ID: ${{ secrets.APPLE_API_KEY_P8 == '' && secrets.APPLE_ID || '' }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_API_KEY_P8 == '' && secrets.APPLE_PASSWORD || '' }}
         with:
           projectPath: desktop
           tauriScript: pnpm tauri
