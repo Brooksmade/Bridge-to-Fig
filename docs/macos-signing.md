@@ -43,8 +43,14 @@ first unlocks a file; the second authenticates to Apple. Putting an app-specific
 ## Notarization credentials: use an API key
 
 There are two ways to authenticate. `.github/workflows/release.yml` prefers the API key whenever
-`APPLE_API_KEY_P8` is set, and blanks `APPLE_ID` and `APPLE_PASSWORD` in that case so only one path
-is ever live.
+`APPLE_API_KEY_P8` is set. In that case `APPLE_ID` and `APPLE_PASSWORD` are not defined at all for
+the build step: Tauri chooses the Apple ID path whenever those variables exist, even with empty
+values, so blanking them is not enough. The "Prepare notarization credentials" step exports them
+through `$GITHUB_ENV` only when there is no API key. That mistake cost v1.0.5 and v1.0.6.
+
+To prove a change to signing or notarization without using up a version number, push it to a
+branch named `release-check/<anything>`. The workflow then runs every build, including macOS
+signing and notarization, but creates no release.
 
 **Prefer the App Store Connect API key.** App-specific passwords are silently revoked every time
 the Apple ID account password changes. Nothing tells you; the next release just fails with a 401.

@@ -4,6 +4,11 @@ on:
   push:
     tags:
       - 'v*'
+    # A push to a release-check/ branch runs the whole build, including macOS signing and
+    # notarization, without creating a release. Use it to prove a workflow or credential change
+    # before spending a version number on a tag.
+    branches:
+      - 'release-check/**'
   workflow_dispatch:
 
 permissions:
@@ -235,6 +240,8 @@ jobs:
         if: runner.os == 'macOS'
         env:
           APPLE_API_KEY_P8: ${{ secrets.APPLE_API_KEY_P8 }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
         shell: bash
         run: |
           set -euo pipefail
@@ -251,6 +258,11 @@ jobs:
             echo "Notarizing with an App Store Connect API key"
           else
             echo "No APPLE_API_KEY_P8 set — falling back to Apple ID + app-specific password"
+            # Exported only on this path. Tauri tries the Apple ID first whenever APPLE_ID,
+            # APPLE_PASSWORD and APPLE_TEAM_ID exist at all, even as empty strings, so defining
+            # them alongside an API key (blank or not) means the key is never used.
+            echo "APPLE_ID=$APPLE_ID" >> "$GITHUB_ENV"
+            echo "APPLE_PASSWORD=$APPLE_PASSWORD" >> "$GITHUB_ENV"
           fi
 
       - name: Build Tauri app
@@ -264,20 +276,18 @@ jobs:
           APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
           APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          # API key path is exported by the step above when APPLE_API_KEY_P8 is set.
+          # Notarization credentials come from the "Prepare notarization credentials" step through
+          # $GITHUB_ENV: APPLE_API_KEY_PATH when an API key is configured, otherwise APPLE_ID and
+          # APPLE_PASSWORD. Do not add APPLE_ID or APPLE_PASSWORD here, not even blanked: a variable
+          # that exists with an empty value still makes Tauri choose the Apple ID path.
           APPLE_API_ISSUER: ${{ secrets.APPLE_API_ISSUER }}
           APPLE_API_KEY: ${{ secrets.APPLE_API_KEY_ID }}
-          # Blanked when an API key is configured, so only one auth path is ever live. Tauri prefers
-          # APPLE_ID whenever it is set, so leaving it in place silently overrides the API key.
-          # The empty string must come last: Actions treats '' as false, so `cond && '' || x` always
-          # yields x.
-          APPLE_ID: ${{ secrets.APPLE_API_KEY_P8 == '' && secrets.APPLE_ID || '' }}
-          APPLE_PASSWORD: ${{ secrets.APPLE_API_KEY_P8 == '' && secrets.APPLE_PASSWORD || '' }}
         with:
           projectPath: desktop
           tauriScript: pnpm tauri
           args: --target ${{ matrix.rust-target }}
-          tagName: ${{ github.ref_name }}
+          # Empty on anything but a tag, which makes tauri-action build without creating a release.
+          tagName: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || '' }}
           releaseName: 'Bridge to Fig ${{ github.ref_name }}'
           releaseBody: |
             See the [documentation](https://github.com/Brooksmade/Bridge-to-Fig#readme) for details.
@@ -303,7 +313,7 @@ jobs:
     # failing marks the whole need 'failure' even though the other already created the release and
     # uploaded its installers. The plugin is platform-independent and should land on that release
     # regardless. It still waits on build-tauri, because that is what creates the release.
-    if: ${{ !cancelled() && needs.build-plugin.result == 'success' }}
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/') && needs.build-plugin.result == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - name: Download plugin artifact
@@ -366,7 +376,7 @@ jobs:
     # succeeded with raw Tauri filenames. The rename map is what produces the stable
     # /releases/latest/download/ names the plugin's download button links to, so skipping it
     # silently 404s that button. Assets that are not present are simply not renamed.
-    if: ${{ !cancelled() && needs.build-tauri.result != 'skipped' }}
+    if: ${{ !cancelled() && startsWith(github.ref, 'refs/tags/') && needs.build-tauri.result != 'skipped' }}
     runs-on: ubuntu-latest
     steps:
       - name: Rename release assets
