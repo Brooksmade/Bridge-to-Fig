@@ -424,6 +424,7 @@ jobs:
 
             if [ -n "${NEW_NAME}" ] && [ "${NEW_NAME}" != "${ASSET_NAME}" ]; then
               echo "Renaming: ${ASSET_NAME} → ${NEW_NAME}"
+              printf '%s\t%s\n' "${ASSET_NAME}" "${NEW_NAME}" >> renames.tsv
               curl -s -X PATCH \
                 -H "Authorization: token ${GITHUB_TOKEN}" \
                 -H "Content-Type: application/json" \
@@ -433,3 +434,34 @@ jobs:
           done
 
           echo "Asset renaming complete"
+
+          # latest.json is the updater manifest, written by tauri-action before the renames above,
+          # so its URLs still name the original files. Left alone, Windows installs made with the
+          # setup .exe get a 404 when they check for an update. Point the URLs at the new names.
+          MANIFEST_ID=$(echo "${RELEASE}" | jq -r '.assets[] | select(.name == "latest.json") | .id')
+          if [ -z "${MANIFEST_ID}" ] || [ ! -s renames.tsv ]; then
+            echo "No latest.json or nothing renamed; updater manifest left as is"
+            exit 0
+          fi
+
+          set -euo pipefail
+          curl -sfL -H "Authorization: token ${GITHUB_TOKEN}" -H "Accept: application/octet-stream" \
+            "${API}/releases/assets/${MANIFEST_ID}" -o latest.json
+          while IFS=$'\t' read -r OLD NEW; do
+            jq --arg old "/${OLD}" --arg new "/${NEW}" \
+              '.platforms[].url |= (if endswith($old) then .[0:(length - ($old | length))] + $new else . end)' \
+              latest.json > latest.tmp
+            mv latest.tmp latest.json
+          done < renames.tsv
+          echo "Updater URLs now:"
+          jq -r '.platforms[].url' latest.json | sort -u
+
+          # Upload under a temporary name first, so a failed upload never leaves the release
+          # without an updater manifest. Then swap it in.
+          NEW_ID=$(curl -sf -X POST -H "Authorization: token ${GITHUB_TOKEN}" \
+            -H "Content-Type: application/json" --data-binary @latest.json \
+            "https://uploads.github.com/repos/${REPO}/releases/${RELEASE_ID}/assets?name=latest.json.new" | jq -r '.id')
+          curl -sf -X DELETE -H "Authorization: token ${GITHUB_TOKEN}" "${API}/releases/assets/${MANIFEST_ID}"
+          curl -sf -X PATCH -H "Authorization: token ${GITHUB_TOKEN}" -H "Content-Type: application/json" \
+            -d '{"name": "latest.json"}' "${API}/releases/assets/${NEW_ID}" > /dev/null
+          echo "latest.json updated"
