@@ -2,7 +2,7 @@
 
 A real-time bridge that enables AI agents to create, modify, and manipulate design elements directly on Figma canvases through natural language commands.
 
-**Current Version:** 1.0.7 | **Commands:** 329 | **Workflows:** 11 slash commands | **Agents:** 14 | **Last Updated:** December 2026
+**Current Version:** 1.0.7 | **Commands:** 338 plugin + 8 server-side | **Workflows:** 11 slash commands | **Agents:** 14 | **Last Updated:** December 2026
 
 **[View Pipeline & Agent Workflows (FigJam)](https://www.figma.com/board/FlZ6wXhS4pwOaUJIDnGaRS/Bridge-to-Fig---Pipeline---Agent-Workflows?node-id=0-1&t=sc5z843n81FYYugn-1)** — Visual diagrams of all 9 core pipelines and 14 agent workflows
 
@@ -80,7 +80,7 @@ The plugin UI will show a green "Connected" status when successfully connected t
 
 ### 5. Figma REST API Token (Recommended)
 
-Adding a Figma API token enables additional design system workflows — fetching published component library metadata, reading file structure without the plugin open, and richer component use cases.
+Adding a Figma API token enables additional design system workflows — fetching published component library metadata, reading file structure without the plugin open, version history and version diffs (`getVersionHistory`, `diffVersions`), and richer component use cases. The token needs file content and file versions read scopes.
 
 1. Generate a personal access token at [figma.com/developers/api#access-tokens](https://www.figma.com/developers/api#access-tokens)
 2. Create or edit `~/.claude/.env`:
@@ -183,8 +183,8 @@ curl "http://localhost:4001/results/{commandId}"
 
 ## Command Reference
 
-The plugin implements 329 commands. The tables below cover 134 of them, grouped by category. No
-single document lists all 329; [`prompts/quick-ref.md`](prompts/quick-ref.md) has the widest
+The plugin implements 338 commands, and the bridge server runs 8 more. The tables below cover 151 of them, grouped by category. No
+single document lists all of them; [`prompts/quick-ref.md`](prompts/quick-ref.md) has the widest
 coverage (177, one line each with payload shape), and
 [`prompts/figma-bridge.md`](prompts/figma-bridge.md) goes deepest on the 144 it documents.
 
@@ -375,10 +375,11 @@ coverage (177, one line each with payload shape), and
 | `getImageData` | Get image data as base64 |
 | `replaceImage` | Replace existing image |
 
-### Export (4 commands)
+### Export (5 commands)
 
 | Command | Description |
 |---------|-------------|
+| `screenshot` | Render target, selection, focused slide or viewport to PNG for visual checks. Saved to `.tmp/screenshots/` and capped at 1600px |
 | `exportNode` | Export node as PNG/JPG/SVG/PDF |
 | `batchExport` | Export multiple nodes |
 | `getExportSettings` | Get export settings for node |
@@ -402,6 +403,30 @@ coverage (177, one line each with payload shape), and
 | `base64Decode` | Decode base64 data |
 | `getNodeColors` | Get colors from node |
 | `analyzeColors` | Analyze colors in selection |
+
+### Figma Slides (11 commands)
+
+| Command | Description |
+|---------|-------------|
+| `getSlides` | Deck in presentation order with text preview, skip state, transitions |
+| `createSlide` / `createSlideRow` / `getSlideGrid` | Create slides and rows, read the raw grid |
+| `reorderSlides` / `moveSlide` | Reorder the deck or move one slide to a position |
+| `duplicateSlide` | Duplicate a slide; copies land right after it |
+| `setSlideSkipped` | Skip or unskip slides |
+| `setSlideTransition` | Transition style, duration, curve, timing (one, many or all slides) |
+| `focusSlide` / `setSlidesView` | Navigate and switch grid / single-slide view |
+
+### Console & Version History (server-side, 5 commands)
+
+| Command | Description |
+|---------|-------------|
+| `getConsoleLogs` / `watchConsole` / `clearConsole` | Read, stream or clear plugin `console.*` output relayed to the server (`GET /console`) |
+| `getVersionHistory` | List file versions (REST, needs `FIGMA_API_TOKEN`) |
+| `diffVersions` | Node-level diff between two versions or a version and the live file: added, removed, renamed, moved, per-property changes, component and style changes |
+
+To capture console output from a plugin you are developing, copy
+`figma-plugin/src/utils/console-relay.ts` into it, call `installConsoleRelay('my-plugin')`, and
+add `"devAllowedDomains": ["http://localhost:4001"]` to its manifest's `networkAccess`.
 
 ## Property Reference
 

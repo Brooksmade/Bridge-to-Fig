@@ -50,7 +50,7 @@ One call does everything (resolve → find instances → swap, overrides preserv
 - Single instance instead? `fig swapInstance --payload '{"instanceId":"1:23","newComponentName":"Button/New"}'`
   (also accepts `newComponentKey` — set keys fine — or `newComponentId`).
 
-Then ONE verification screenshot: `fig exportNode <containerId> --payload '{"format":"PNG","scale":1}'`.
+Then ONE verification screenshot: `fig screenshot <containerId>` (open the returned `file`).
 
 ## 2. Restyle existing instances (no re-link)
 
@@ -123,9 +123,24 @@ One `batch` of `renameNode` / `modify` commands. Get IDs from `findAllByType` sc
 ## 8. Export / screenshot verification
 
 ```bash
-./scripts/fig exportNode <nodeId> --payload '{"format":"PNG","scale":1}'   # returns base64
+./scripts/fig screenshot <nodeId> --quiet          # PNG saved to .tmp/screenshots/, result has `file`
+./scripts/fig screenshot --quiet                   # no target: selection → focused slide → viewport
+./scripts/fig screenshot <nodeId> maxDimension=800 # smaller image for quick checks
 ```
-Giant nodes (>4096px) fail — export a child or use scale 0.5. Verify at checkpoints, not per step.
+Open the `file` path with Read to look at it. Big frames are scaled down automatically
+(longest side capped at 1600px). Use `exportNode` only for deliverable assets (SVG/PDF, exact
+scale). Verify at checkpoints, not per step.
+
+### 8b. Debug a plugin / check what changed
+
+```bash
+./scripts/fig getConsoleLogs levels=warn,error --quiet       # relayed console output
+./scripts/fig watchConsole duration=10000 untilFirst=true    # wait for the next log line
+./scripts/fig saveVersion --payload '{"title":"Before restyle"}'
+# ... do the work ...
+./scripts/fig diffVersions ignoreBounds=true --quiet --timeout 120000   # vs newest named version
+```
+`diffVersions` / `getVersionHistory` need `FIGMA_API_TOKEN` (env or `~/.claude/.env`).
 
 ## 9. Component keys & libraries
 

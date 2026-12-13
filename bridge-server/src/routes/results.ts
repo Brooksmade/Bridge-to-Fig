@@ -11,6 +11,40 @@ const router: RouterType = Router();
 // The stored result carries { spilledToFile } and clients read the file (same machine).
 const SPILL_DIR = path.join(process.cwd(), '.tmp', 'results');
 const SPILL_THRESHOLD_BYTES = 1_000_000;
+const SCREENSHOT_DIR = path.join(process.cwd(), '.tmp', 'screenshots');
+
+function safeName(name: string): string {
+  const cleaned = (name || '').replace(/[^A-Za-z0-9_.]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
+  return cleaned || 'node';
+}
+
+export function saveScreenshotImages(result: CommandResult, dir: string = SCREENSHOT_DIR): CommandResult {
+  const data = result.data as
+    | { screenshot?: boolean; inline?: boolean; images?: Array<Record<string, unknown>> }
+    | undefined;
+  if (!data || data.screenshot !== true || data.inline === true || !Array.isArray(data.images)) {
+    return result;
+  }
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    const images = data.images.map((img, i) => {
+      const b64 = img.imageBase64;
+      if (typeof b64 !== 'string') return img;
+      const ext = img.format === 'JPG' ? 'jpg' : 'png';
+      const file = path.join(
+        dir,
+        `${safeName(String(img.nodeName ?? ''))}-${result.commandId.slice(0, 8)}-${i}.${ext}`
+      );
+      fs.writeFileSync(file, Buffer.from(b64, 'base64'));
+      const { imageBase64: _dropped, ...rest } = img;
+      return { ...rest, file };
+    });
+    return { ...result, data: { ...data, images } };
+  } catch (err) {
+    console.error('[Results] Could not save screenshot images, keeping base64:', err);
+    return result;
+  }
+}
 
 // POST /results - Submit command result (called by Figma plugin)
 router.post('/', (req: Request, res: Response) => {
@@ -27,6 +61,10 @@ router.post('/', (req: Request, res: Response) => {
       ...result,
       timestamp: result.timestamp || Date.now(),
     };
+
+    // Screenshots: write images to .tmp/screenshots/ and return paths instead of base64, so an
+    // agent can open the PNG directly and the result stays small. inline:true keeps base64.
+    fullResult = saveScreenshotImages(fullResult);
 
     // Spill oversized payloads to disk
     if (fullResult.data !== undefined) {

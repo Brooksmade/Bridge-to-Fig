@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-02-22T19:10:45.391Z",
-  "commandCount": 239,
+  "generatedAt": "2026-12-13T16:37:24.844Z",
+  "commandCount": 253,
   "commands": {
     "ping": {
       "type": "ping",
@@ -3935,6 +3935,149 @@
       "type": "getCanvasGrid",
       "category": "media",
       "description": "Get canvas grid structure.",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "getSlides": {
+      "type": "getSlides",
+      "category": "media",
+      "description": "List a Figma Slides deck in presentation order with text preview, skip state and transition.",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "reorderSlides": {
+      "type": "reorderSlides",
+      "category": "media",
+      "description": "Reorder the whole deck: order (flat slide IDs, optional rowSize) or rows (2D slide IDs).",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "moveSlide": {
+      "type": "moveSlide",
+      "category": "media",
+      "description": "Move one slide to a 0-based position (toIndex).",
+      "requiresTarget": true,
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "duplicateSlide": {
+      "type": "duplicateSlide",
+      "category": "media",
+      "description": "Duplicate a slide (count, name); copies land right after it.",
+      "requiresTarget": true,
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "setSlideSkipped": {
+      "type": "setSlideSkipped",
+      "category": "media",
+      "description": "Skip or unskip slides in the presentation (skipped, slideIds).",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "setSlideTransition": {
+      "type": "setSlideTransition",
+      "category": "media",
+      "description": "Set slide transition (style, duration, curve, timing) on target, slideIds, or all.",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "focusSlide": {
+      "type": "focusSlide",
+      "category": "media",
+      "description": "Focus a slide and switch to single-slide view (view to override).",
+      "requiresTarget": true,
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "setSlidesView": {
+      "type": "setSlidesView",
+      "category": "media",
+      "description": "Switch Slides view: grid or single-slide.",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "screenshot": {
+      "type": "screenshot",
+      "category": "export",
+      "description": "Render target/nodeIds/selection/focused slide/viewport to PNG for visual checks; saved to .tmp/screenshots (inline:true for base64). maxDimension caps size (default 1600).",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "getConsoleLogs": {
+      "type": "getConsoleLogs",
+      "category": "utilities",
+      "description": "Server-side. Read relayed plugin console output (source, levels, contains, sinceSeq, limit).",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "watchConsole": {
+      "type": "watchConsole",
+      "category": "utilities",
+      "description": "Server-side. Collect console output for duration ms (untilFirst to return on first match).",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "clearConsole": {
+      "type": "clearConsole",
+      "category": "utilities",
+      "description": "Server-side. Clear relayed console output (optional source).",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "getVersionHistory": {
+      "type": "getVersionHistory",
+      "category": "utilities",
+      "description": "Server-side, REST. List file versions (fileKey or fileUrl, else asks the plugin). Needs FIGMA_API_TOKEN.",
+      "payloadSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": true
+      }
+    },
+    "diffVersions": {
+      "type": "diffVersions",
+      "category": "utilities",
+      "description": "Server-side, REST. Diff two versions (from, to default current; nodeIds to scope; ignoreBounds; limit). Full diff written to .tmp/diffs.",
       "payloadSchema": {
         "type": "object",
         "properties": {},

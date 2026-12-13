@@ -311,6 +311,28 @@ Full payloads & examples: **`prompts/api-2026-additions.md`**. Every command bel
 | `moveNodesToCoord` | `{nodeIds, rowIndex?, columnIndex?}` | Canvas grid move (Buzz/Slides) |
 | `getFocusedNode` / `setFocusedNode` | `{}` / `{nodeId}` or `target` | Dev Mode focus; **falls back to selection** in Design/FigJam. Result carries `source: 'dev-mode-focus'\|'selection'\|'none'` |
 
+## Screenshots, Console, Version History, Slides
+
+| Command | Payload | Notes |
+|---------|---------|-------|
+| `screenshot` | `{nodeIds?, scale?, maxDimension?=1600, format?, inline?}` + optional `target` | No target: selection → focused slide → top-level nodes in viewport. Image saved to `.tmp/screenshots/`, result has `file`. `inline:true` keeps base64 |
+| `getConsoleLogs` | `{source?, levels?:"warn,error", contains?, sinceSeq?, limit?=200}` | **Server-side.** Relayed `console.*` output. Bridge to Fig relays itself as `bridge-to-fig` |
+| `watchConsole` | `{duration?=10000, untilFirst?, source?, levels?}` | **Server-side.** Collects output during the window. Pass `--timeout` to fig if duration > 30s |
+| `clearConsole` | `{source?}` | **Server-side.** |
+| `getVersionHistory` | `{fileKey?\|fileUrl?, limit?=30}` | **Server-side, REST.** Needs `FIGMA_API_TOKEN` (env or `~/.claude/.env`). No key → asks plugin |
+| `diffVersions` | `{from?, to?="current", nodeIds?, ignoreBounds?, limit?=100, fileKey?\|fileUrl?}` | **Server-side, REST.** Default `from` = newest named version. Added/removed subtrees, renamed, moved, per-field changes, component/style catalog changes. Full diff in `fullDiffFile`. No variables (Enterprise-only REST) |
+| `getSlides` | `{includeText?=true}` | Slides only. Presentation order, skip state, transition, focused |
+| `reorderSlides` | `{order:[ids], rowSize?}` or `{rows:[[ids]]}` | Every slide must appear once |
+| `moveSlide` | `{toIndex}` + `target` | 0-based position in presentation order |
+| `duplicateSlide` | `{count?, name?}` + `target` | Copies land after the original |
+| `setSlideSkipped` | `{skipped, slideIds?}` + optional `target` | |
+| `setSlideTransition` | `{style, duration?, curve?, timing?, slideIds?\|all?}` + optional `target` | e.g. `SMART_ANIMATE`, `DISSOLVE`, `PUSH_FROM_RIGHT` |
+| `focusSlide` / `setSlidesView` | `{view?}` + `target` / `{view:"grid"\|"single-slide"}` | |
+
+Slide content uses normal `create`/`modify` with the slide ID as parent. Raw console stream: `GET /console`, `GET /console/watch?duration=10000`, `GET /console/sources`.
+
+**Debugging your own plugin:** copy `figma-plugin/src/utils/console-relay.ts` into it, call `installConsoleRelay('my-plugin')` at the top of `code.ts`, and add `"devAllowedDomains": ["http://localhost:4001"]` under `networkAccess` in its manifest. A plugin cannot read another plugin's console, so the relay has to live in the plugin being debugged.
+
 ## Critical Gotchas
 
 1. **Colors are 0-1 scale**, not 0-255. `{r: 1, g: 0, b: 0}` = red

@@ -4,6 +4,10 @@ import { executeCommand } from './commands';
 import { preloadFonts } from './utils/node-factory';
 import type { FigmaCommand, CommandResult } from './commands/types';
 import { APP_VERSION } from './version';
+import { installConsoleRelay } from './utils/console-relay';
+
+// Forward this plugin's console output to the bridge (GET /console, getConsoleLogs, watchConsole)
+installConsoleRelay('bridge-to-fig');
 
 // Plugin state
 let isConnected = false;
