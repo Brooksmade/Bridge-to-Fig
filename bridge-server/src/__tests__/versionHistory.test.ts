@@ -1,5 +1,5 @@
-import { describe, it, expect } from 'vitest';
-import { snapshotFromFileJson, diffSnapshots } from '../services/versionHistory.js';
+import { describe, it, expect, vi, afterEach } from 'vitest';
+import { snapshotFromFileJson, diffSnapshots, fetchSnapshot, getVersionHistory } from '../services/versionHistory.js';
 import { fileKeyFromUrl } from '../services/serverCommands.js';
 
 function file(children: any[], extra: any = {}) {
@@ -106,6 +106,35 @@ describe('diffSnapshots', () => {
     const snap = snapshotFromFileJson(json, 'v1');
     expect(snap.nodes.size).toBe(2);
     expect(snap.components['c:9'].name).toBe('Icon');
+  });
+});
+
+describe('Figma API errors', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  const respond = (status: number, err: string) =>
+    vi.stubGlobal('fetch', async () => new Response(JSON.stringify({ status, err }), { status }));
+
+  it('says to replace the token on 401 (versions endpoint)', async () => {
+    respond(401, 'Invalid token');
+    await expect(getVersionHistory('abc', 'figd_bad')).rejects.toThrow(/Figma API 401: Invalid token .*replace FIGMA_API_TOKEN/);
+  });
+
+  it('says to replace the token on 403 "Invalid token" (file endpoint)', async () => {
+    respond(403, 'Invalid token');
+    await expect(fetchSnapshot('abc', 'figd_bad', 'current')).rejects.toThrow(/Figma API 403: Invalid token .*replace FIGMA_API_TOKEN/);
+  });
+
+  it('points at scopes on any other 403', async () => {
+    respond(403, 'Invalid scope(s): file_comments:read. This endpoint requires the file_versions:read scope');
+    await expect(getVersionHistory('abc', 'figd_ok')).rejects.toThrow(/check the token has the file_content:read and file_versions:read scopes/);
+  });
+
+  it('explains a 404', async () => {
+    respond(404, 'Not found');
+    await expect(fetchSnapshot('abc', 'figd_ok', '1')).rejects.toThrow(/file key or version ID not found/);
   });
 });
 

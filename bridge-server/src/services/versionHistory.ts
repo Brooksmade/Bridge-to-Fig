@@ -29,6 +29,17 @@ export function getFigmaToken(): string | null {
   return null;
 }
 
+// Figma answers a bad token with 401 on some endpoints and 403 "Invalid token" on others (file
+// content), so the message decides between "replace the token" and "check its scopes".
+export function figmaErrorHint(status: number, detail: string): string {
+  if (status === 401 || (status === 403 && /token/i.test(detail) && /invalid|expired/i.test(detail))) {
+    return ' (the token is invalid, expired or revoked: create a new one in Figma under Settings > Security and replace FIGMA_API_TOKEN in the environment or ~/.claude/.env)';
+  }
+  if (status === 403) return ' (check the token has the file_content:read and file_versions:read scopes and access to this file)';
+  if (status === 404) return ' (file key or version ID not found)';
+  return '';
+}
+
 async function figmaGet(pathAndQuery: string, token: string): Promise<any> {
   const res = await fetch(API + pathAndQuery, { headers: { 'X-Figma-Token': token } });
   const body = await res.text();
@@ -40,9 +51,7 @@ async function figmaGet(pathAndQuery: string, token: string): Promise<any> {
     } catch {
       // keep text
     }
-    if (res.status === 403) detail += ' (check the token has file_read / file_versions:read scope and access to this file)';
-    if (res.status === 404) detail += ' (file key or version ID not found)';
-    throw new Error(`Figma API ${res.status}: ${detail}`);
+    throw new Error(`Figma API ${res.status}: ${detail}${figmaErrorHint(res.status, detail)}`);
   }
   return JSON.parse(body);
 }
