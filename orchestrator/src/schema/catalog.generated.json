@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generatedAt": "2026-12-13T16:37:24.844Z",
+  "generatedAt": "2026-12-14T18:18:08.471Z",
   "commandCount": 253,
   "commands": {
     "ping": {
@@ -4067,7 +4067,7 @@
     "getVersionHistory": {
       "type": "getVersionHistory",
       "category": "utilities",
-      "description": "Server-side, REST. List file versions (fileKey or fileUrl, else asks the plugin). Needs FIGMA_API_TOKEN.",
+      "description": "Server-side, REST. List file versions (fileUrl or fileKey; Figma hides the key from the plugin). Needs FIGMA_API_TOKEN.",
       "payloadSchema": {
         "type": "object",
         "properties": {},
@@ -4077,7 +4077,7 @@
     "diffVersions": {
       "type": "diffVersions",
       "category": "utilities",
-      "description": "Server-side, REST. Diff two versions (from, to default current; nodeIds to scope; ignoreBounds; limit). Full diff written to .tmp/diffs.",
+      "description": "Server-side, REST. Diff two versions (fileUrl or fileKey; from, to default current; nodeIds to scope; ignoreBounds; limit). Full diff written to .tmp/diffs.",
       "payloadSchema": {
         "type": "object",
         "properties": {},

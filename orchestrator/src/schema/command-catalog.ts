@@ -1341,8 +1341,8 @@ const STUB_COMMANDS: Array<{ type: string; category: CommandCategory; descriptio
   { type: 'getConsoleLogs', category: 'utilities', description: 'Server-side. Read relayed plugin console output (source, levels, contains, sinceSeq, limit).' },
   { type: 'watchConsole', category: 'utilities', description: 'Server-side. Collect console output for duration ms (untilFirst to return on first match).' },
   { type: 'clearConsole', category: 'utilities', description: 'Server-side. Clear relayed console output (optional source).' },
-  { type: 'getVersionHistory', category: 'utilities', description: 'Server-side, REST. List file versions (fileKey or fileUrl, else asks the plugin). Needs FIGMA_API_TOKEN.' },
-  { type: 'diffVersions', category: 'utilities', description: 'Server-side, REST. Diff two versions (from, to default current; nodeIds to scope; ignoreBounds; limit). Full diff written to .tmp/diffs.' },
+  { type: 'getVersionHistory', category: 'utilities', description: 'Server-side, REST. List file versions (fileUrl or fileKey; Figma hides the key from the plugin). Needs FIGMA_API_TOKEN.' },
+  { type: 'diffVersions', category: 'utilities', description: 'Server-side, REST. Diff two versions (fileUrl or fileKey; from, to default current; nodeIds to scope; ignoreBounds; limit). Full diff written to .tmp/diffs.' },
 
   // Extended query
   { type: 'getSelectionColors', category: 'query', description: 'Get colors from selection.' },

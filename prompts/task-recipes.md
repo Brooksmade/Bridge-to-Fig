@@ -138,9 +138,11 @@ scale). Verify at checkpoints, not per step.
 ./scripts/fig watchConsole duration=10000 untilFirst=true    # wait for the next log line
 ./scripts/fig saveVersion --payload '{"title":"Before restyle"}'
 # ... do the work ...
-./scripts/fig diffVersions ignoreBounds=true --quiet --timeout 120000   # vs newest named version
+./scripts/fig diffVersions fileUrl=<figma-link> ignoreBounds=true --quiet --timeout 120000   # vs newest named version
 ```
-`diffVersions` / `getVersionHistory` need `FIGMA_API_TOKEN` (env or `~/.claude/.env`).
+`diffVersions` / `getVersionHistory` need `FIGMA_API_TOKEN` (env or `~/.claude/.env`) and `fileUrl`
+(in Figma: Share > Copy link) or `fileKey`. Figma hides the file key from the plugin, so it cannot be
+looked up.
 
 ## 9. Component keys & libraries
 

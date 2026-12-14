@@ -421,8 +421,8 @@ coverage (177, one line each with payload shape), and
 | Command | Description |
 |---------|-------------|
 | `getConsoleLogs` / `watchConsole` / `clearConsole` | Read, stream or clear plugin `console.*` output relayed to the server (`GET /console`) |
-| `getVersionHistory` | List file versions (REST, needs `FIGMA_API_TOKEN`) |
-| `diffVersions` | Node-level diff between two versions or a version and the live file: added, removed, renamed, moved, per-property changes, component and style changes |
+| `getVersionHistory` | List file versions (REST, needs `FIGMA_API_TOKEN` and `fileUrl` or `fileKey`) |
+| `diffVersions` | Node-level diff between two versions or a version and the live file: added, removed, renamed, moved, per-property changes, component and style changes. Same token and `fileUrl` or `fileKey` as above |
 
 To capture console output from a plugin you are developing, copy
 `figma-plugin/src/utils/console-relay.ts` into it, call `installConsoleRelay('my-plugin')`, and

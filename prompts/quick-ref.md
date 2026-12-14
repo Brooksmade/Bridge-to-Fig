@@ -315,12 +315,12 @@ Full payloads & examples: **`prompts/api-2026-additions.md`**. Every command bel
 
 | Command | Payload | Notes |
 |---------|---------|-------|
-| `screenshot` | `{nodeIds?, scale?, maxDimension?=1600, format?, inline?}` + optional `target` | No target: selection → focused slide → top-level nodes in viewport. Image saved to `.tmp/screenshots/`, result has `file`. `inline:true` keeps base64 |
+| `screenshot` | `{nodeIds?, scale?, maxDimension?=1600, format?, inline?}` + optional `target` | No target: selection → focused slide → top-level nodes in viewport. Image saved to `.tmp/screenshots/` in the repo (OS temp folder for the desktop app), result has `file`. `inline:true` keeps base64 |
 | `getConsoleLogs` | `{source?, levels?:"warn,error", contains?, sinceSeq?, limit?=200}` | **Server-side.** Relayed `console.*` output. Bridge to Fig relays itself as `bridge-to-fig` |
 | `watchConsole` | `{duration?=10000, untilFirst?, source?, levels?}` | **Server-side.** Collects output during the window. Pass `--timeout` to fig if duration > 30s |
 | `clearConsole` | `{source?}` | **Server-side.** |
-| `getVersionHistory` | `{fileKey?\|fileUrl?, limit?=30}` | **Server-side, REST.** Needs `FIGMA_API_TOKEN` (env or `~/.claude/.env`). No key → asks plugin |
-| `diffVersions` | `{from?, to?="current", nodeIds?, ignoreBounds?, limit?=100, fileKey?\|fileUrl?}` | **Server-side, REST.** Default `from` = newest named version. Added/removed subtrees, renamed, moved, per-field changes, component/style catalog changes. Full diff in `fullDiffFile`. No variables (Enterprise-only REST) |
+| `getVersionHistory` | `{fileKey?\|fileUrl?, limit?=30}` | **Server-side, REST.** Needs `FIGMA_API_TOKEN` (env or `~/.claude/.env`). Pass `fileUrl` or `fileKey`: Figma hides the key from the plugin |
+| `diffVersions` | `{from?, to?="current", nodeIds?, ignoreBounds?, limit?=100, fileKey?\|fileUrl?}` | **Server-side, REST.** Default `from` = newest named version. Added/removed subtrees, renamed, moved, per-field changes, component/style catalog changes. Full diff in `fullDiffFile`. Needs `fileUrl` or `fileKey` like `getVersionHistory`. No variables (Enterprise-only REST) |
 | `getSlides` | `{includeText?=true}` | Slides only. Presentation order, skip state, transition, focused |
 | `reorderSlides` | `{order:[ids], rowSize?}` or `{rows:[[ids]]}` | Every slide must appear once |
 | `moveSlide` | `{toIndex}` + `target` | 0-based position in presentation order |
