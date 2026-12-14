@@ -4,6 +4,10 @@ import { executeCommand } from './commands';
 import { preloadFonts } from './utils/node-factory';
 import type { FigmaCommand, CommandResult } from './commands/types';
 import { APP_VERSION } from './version';
+import { installConsoleRelay } from './utils/console-relay';
+
+// Forward this plugin's console output to the bridge (GET /console, getConsoleLogs, watchConsole)
+installConsoleRelay('bridge-to-fig');
 
 // Plugin state
 let isConnected = false;
@@ -25,7 +29,9 @@ function sendToUI(message: object): void {
 
 // Log to console, UI, and bridge server
 function log(message: string, type: 'info' | 'success' | 'error' = 'info'): void {
-  console.log(`[Bridge to Fig] ${message}`);
+  // Errors go to console.error so `getConsoleLogs levels=warn,error` finds them.
+  if (type === 'error') console.error(`[Bridge to Fig] ${message}`);
+  else console.log(`[Bridge to Fig] ${message}`);
   sendToUI({ type: 'log', message, logType: type });
   submitLog(message, type);
 }

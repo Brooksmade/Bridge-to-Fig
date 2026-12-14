@@ -31,7 +31,7 @@ FigmaPlugin/
 │   └── src/
 │       ├── code.ts         # Main plugin logic
 │       ├── ui.html/ts      # Plugin UI
-│       ├── commands/       # Command handlers (329 commands)
+│       ├── commands/       # Command handlers (338 commands)
 │       ├── data/           # Static data (boilerplate values)
 │       └── utils/          # Helper utilities
 │
@@ -146,6 +146,9 @@ curl -X POST http://localhost:4001/commands \
 | **Components** | createComponent, createInstance |
 | **Query** | query, getFrames, getVariables, getNodeColors |
 | **Server-Side** | extractWebsiteCSS, extractWebsiteLayout (Puppeteer headless browser) |
+| **Visual check** | screenshot (PNG to `.tmp/screenshots/`, open with Read) |
+| **Slides** | getSlides, reorderSlides, moveSlide, duplicateSlide, setSlideSkipped, setSlideTransition, focusSlide |
+| **Debug / history** | getConsoleLogs, watchConsole (relayed plugin console), getVersionHistory, diffVersions (REST, needs FIGMA_API_TOKEN) |
 
 ## Available Agents (14)
 
@@ -274,7 +277,7 @@ pnpm build:plugin
 | Path | Purpose |
 |------|---------|
 | `prompts/task-recipes.md` | **START HERE** - minimal call sequences for common tasks + fig CLI |
-| `prompts/quick-ref.md` | **Command dictionary** - the widest coverage of any doc (177 of 329 commands), one line each |
+| `prompts/quick-ref.md` | **Command dictionary** - the widest coverage of any doc (not every command; check the file before assuming one is missing), one line each |
 | `prompts/figma-bridge.md` | **Exhaustive manual** - edge cases only, don't read end-to-end |
 | `prompts/api-2026-additions.md` | **2026 API additions** - grid layout, extended collections, new fills/effects, shaders, motion, slots, Draw, Buzz |
 | `scripts/fig` | **CLI** - one bash call = send + wait + result JSON (also `fig batch`) |

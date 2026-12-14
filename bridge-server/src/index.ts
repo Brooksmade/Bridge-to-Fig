@@ -14,6 +14,7 @@ import commandsRouter from './routes/commands.js';
 import resultsRouter from './routes/results.js';
 import logsRouter from './routes/logs.js';
 import proxyRouter from './routes/proxy.js';
+import consoleRouter from './routes/console.js';
 import { setupWebSocket, getConnectedClients } from './services/websocket.js';
 import { queue } from './services/queue.js';
 import { startUpdateChecker, getLatestRelease, stopUpdateChecker } from './services/updateChecker.js';
@@ -28,7 +29,9 @@ app.use(express.json({ limit: '50mb' }));
 
 // Request logging
 app.use((req, _res, next) => {
-  if (req.path !== '/commands' || req.method !== 'GET') {
+  // Skip the plugin's poll loop and the console relay's 500ms flushes, which would drown the log.
+  const noisy = (req.path === '/commands' && req.method === 'GET') || (req.path === '/console' && req.method === 'POST');
+  if (!noisy) {
     console.log(`[${new Date().toISOString()}] ${req.method} ${req.path}`);
   }
   next();
@@ -39,6 +42,7 @@ app.use('/commands', commandsRouter);
 app.use('/results', resultsRouter);
 app.use('/logs', logsRouter);
 app.use('/proxy', proxyRouter);
+app.use('/console', consoleRouter);
 
 // Health check endpoint
 app.get('/health', (_req, res) => {
@@ -129,6 +133,7 @@ server.listen(PORT, () => {
   console.log('  GET  /results/:id   - Get result for command');
   console.log('  GET  /logs          - Get plugin logs');
   console.log('  POST /logs          - Submit plugin log');
+  console.log('  GET  /console       - Relayed plugin console output (/console/watch, /console/sources)');
   console.log('');
   console.log('Waiting for connections... (Ctrl+C to stop)');
   console.log('');

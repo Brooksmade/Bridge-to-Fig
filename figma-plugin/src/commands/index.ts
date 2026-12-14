@@ -244,6 +244,17 @@ export {
   handleCreateCanvasRow,
   handleGetCanvasGrid,
 } from './media-operations';
+export {
+  handleGetSlides,
+  handleReorderSlides,
+  handleMoveSlide,
+  handleDuplicateSlide,
+  handleSetSlideSkipped,
+  handleSetSlideTransition,
+  handleFocusSlide,
+  handleSetSlidesView,
+} from './slides';
+export { handleScreenshot } from './screenshot';
 
 // Extended query operations
 export {
@@ -557,6 +568,17 @@ import {
   handleCreateCanvasRow,
   handleGetCanvasGrid,
 } from './media-operations';
+import {
+  handleGetSlides,
+  handleReorderSlides,
+  handleMoveSlide,
+  handleDuplicateSlide,
+  handleSetSlideSkipped,
+  handleSetSlideTransition,
+  handleFocusSlide,
+  handleSetSlidesView,
+} from './slides';
+import { handleScreenshot } from './screenshot';
 import {
   handleGetSelectionColors,
   handleGetCss,
@@ -1052,6 +1074,9 @@ export async function executeCommand(command: FigmaCommand): Promise<CommandResu
         return handleReplaceImage(command);
 
       // Export commands
+      case 'screenshot':
+        return handleScreenshot(command);
+
       case 'exportNode':
         return handleExportNode(command);
 
@@ -1317,6 +1342,30 @@ export async function executeCommand(command: FigmaCommand): Promise<CommandResu
 
       case 'getSlideGrid':
         return handleGetSlideGrid(command);
+
+      case 'getSlides':
+        return handleGetSlides(command);
+
+      case 'reorderSlides':
+        return handleReorderSlides(command);
+
+      case 'moveSlide':
+        return handleMoveSlide(command);
+
+      case 'duplicateSlide':
+        return handleDuplicateSlide(command);
+
+      case 'setSlideSkipped':
+        return handleSetSlideSkipped(command);
+
+      case 'setSlideTransition':
+        return handleSetSlideTransition(command);
+
+      case 'focusSlide':
+        return handleFocusSlide(command);
+
+      case 'setSlidesView':
+        return handleSetSlidesView(command);
 
       case 'createCanvasRow':
         return handleCreateCanvasRow(command);

@@ -7,6 +7,7 @@ import { extractWebsiteCSS } from '../services/websiteExtractor.js';
 import { extractWebsiteLayout } from '../services/websiteLayoutExtractor.js';
 import { autoBindByRoleV2, type AutoBindByRoleOptions } from '../services/autoBindByRoleService.js';
 import { PROTOCOL_VERSION } from '@bridge-to-fig/shared';
+import { isNewServerSideCommand, runServerSideCommand } from '../services/serverCommands.js';
 
 const router: RouterType = Router();
 
@@ -33,7 +34,8 @@ router.post('/', async (req: Request, res: Response) => {
         return;
       }
       const serverSide = items.findIndex(c =>
-        ['extractWebsiteCSS', 'extractWebsiteLayout', 'autoBindByRoleV2'].includes(c.type as string)
+        ['extractWebsiteCSS', 'extractWebsiteLayout', 'autoBindByRoleV2'].includes(c.type as string) ||
+        isNewServerSideCommand(c.type as string)
       );
       if (serverSide >= 0) {
         res.status(400).json({
@@ -87,6 +89,29 @@ router.post('/', async (req: Request, res: Response) => {
 
     if (!type) {
       res.status(400).json({ error: 'Missing required field: type' });
+      return;
+    }
+
+    // Server-side: console relay, version history, version diffs. Honour ?wait=true so the
+    // result comes back in this response; otherwise return 202 and store the result for polling.
+    if (isNewServerSideCommand(type)) {
+      const commandId = uuidv4();
+      const run = async () => {
+        try {
+          const data = await runServerSideCommand(type, (payload || {}) as Record<string, any>, commandId);
+          return { commandId, success: true, timestamp: Date.now(), data };
+        } catch (error) {
+          return { commandId, success: false, timestamp: Date.now(), error: error instanceof Error ? error.message : String(error) };
+        }
+      };
+      if (req.query.wait === 'true') {
+        const result = await run();
+        queue.addResult(result);
+        res.status(200).json(result);
+      } else {
+        res.status(202).json({ success: true, commandId, message: `${type} started. Poll /results/${commandId}?wait=true` });
+        queue.addResult(await run());
+      }
       return;
     }
 
