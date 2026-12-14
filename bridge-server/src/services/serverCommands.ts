@@ -6,6 +6,7 @@ import fs from 'fs';
 import path from 'path';
 import { v4 as uuidv4 } from 'uuid';
 import { queue } from './queue.js';
+import { tempDir } from './tempDir.js';
 import { consoleBuffer, filterFromInput } from './consoleBuffer.js';
 import { diffSnapshots, fetchSnapshot, getFigmaToken, getVersionHistory, type DiffResult } from './versionHistory.js';
 
@@ -16,7 +17,7 @@ export function isNewServerSideCommand(type: string): type is NewServerSideComma
   return (NEW_SERVER_SIDE_COMMANDS as readonly string[]).includes(type);
 }
 
-const DIFF_DIR = path.join(process.cwd(), '.tmp', 'diffs');
+const DIFF_DIR = tempDir('diffs');
 
 // figma.com/design/<key>/..., /file/<key>/..., /board/<key>, /slides/<key>, /proto/<key>
 export function fileKeyFromUrl(url: string): string | null {
@@ -43,7 +44,7 @@ async function resolveFileKey(payload: Record<string, any>): Promise<string> {
   const info = await askPlugin<{ fileKey: string | null }>('getFileInfo', {});
   if (!info.fileKey) {
     throw new Error(
-      'The plugin cannot see this file\'s key (Figma only exposes it to private/development plugins). Pass fileKey or fileUrl.'
+      'The plugin cannot see this file\'s key (Figma only exposes it to plugins published privately in an organization). Pass fileUrl (in Figma: Share > Copy link) or fileKey.'
     );
   }
   return info.fileKey;

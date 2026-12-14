@@ -1,6 +1,7 @@
 import { Router, type Request, type Response, type Router as RouterType } from 'express';
 import type { CommandResult } from '@bridge-to-fig/shared';
 import { queue } from '../services/queue.js';
+import { tempDir } from '../services/tempDir.js';
 import fs from 'fs';
 import path from 'path';
 
@@ -9,9 +10,9 @@ const router: RouterType = Router();
 // Large results (page extracts, bulk inventories) are spilled to disk instead of living in the
 // in-memory results map — holding multi-MB payloads in RAM is what OOM-crashed the server.
 // The stored result carries { spilledToFile } and clients read the file (same machine).
-const SPILL_DIR = path.join(process.cwd(), '.tmp', 'results');
+const SPILL_DIR = tempDir('results');
 const SPILL_THRESHOLD_BYTES = 1_000_000;
-const SCREENSHOT_DIR = path.join(process.cwd(), '.tmp', 'screenshots');
+const SCREENSHOT_DIR = tempDir('screenshots');
 
 function safeName(name: string): string {
   const cleaned = (name || '').replace(/[^A-Za-z0-9_.]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 60);
