@@ -1,3 +1,7 @@
+---
+description: "Bind existing Figma design-system variables to the elements of a selection or a whole file, using exact value matches only; elements with no exact match are skipped and reported."
+---
+
 # /bind-variables - Bind Design System Variables to Elements
 
 Bind existing design system variables to frame elements using **exact value matching only**. No fuzzy matching — if no exact match exists, the element is skipped and reported.

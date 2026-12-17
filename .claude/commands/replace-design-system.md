@@ -1,3 +1,7 @@
+---
+description: "Replace the variable collections in the current Figma file with a new organizing principle (4-level, 3-level, flat, Material 3, Tailwind and others) in a three-question flow."
+---
+
 # /replace-design-system - Replace Design System Variables
 
 Replace the variable collections in the current Figma file with a new organizing principle. Simple 3-question flow, then fully automated.

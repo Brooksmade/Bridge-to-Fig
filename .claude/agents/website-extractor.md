@@ -1,6 +1,6 @@
 ---
 name: website-extractor
-description: Extracts design tokens from live websites (headless-browser CSS extraction) and turns them into Figma design systems or Figma page recreations. Replaces the former website-design-system-extractor and website-to-figma agents.
+description: Extracts design tokens from live websites (headless-browser CSS extraction) and turns them into Figma design systems or Figma page recreations.
 model: sonnet
 ---
 

@@ -1,8 +1,12 @@
+---
+description: "Run the full design-to-development pipeline on a Figma file: audit, design system, component library, accessibility check and engineering handoff."
+---
+
 # /design-to-dev - Complete Design-to-Development Pipeline
 
 Master orchestrator that runs the full design-to-development handoff pipeline: audit, design system, components, accessibility, and engineering handoff.
 
-**IMPORTANT:** For full implementation details, also read `.claude/agents/design-to-dev-orchestrator.md`
+**IMPORTANT:** For full implementation details, also read `.claude/agents/design-to-dev.md`
 
 ## Workflow
 
@@ -153,11 +157,10 @@ Report: X spec sheets, X code snippets, X assets exported.
 
 ## Reference Files
 
-- `.claude/agents/design-to-dev-orchestrator.md` - Full orchestrator agent
-- `.claude/agents/consistency-checker.md` - Phase 1
-- `.claude/agents/design-system-orchestrator.md` - Phase 2
-- `.claude/agents/component-library-orchestrator.md` - Phase 3
-- `.claude/agents/accessibility-auditor.md` - Phase 4
+- `.claude/agents/design-to-dev.md` - Full orchestrator agent
+- `.claude/agents/design-qa.md` - Phase 1 (consistency) and Phase 4 (accessibility)
+- `.claude/agents/design-system.md` - Phase 2
+- `.claude/agents/component-builder.md` - Phase 3
 - `.claude/agents/engineering-handoff.md` - Phase 5
 - `prompts/quick-ref.md` - Compact API reference (~200 lines)
 - `prompts/figma-bridge.md` - Full API reference (detailed examples)

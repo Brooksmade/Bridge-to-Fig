@@ -1,3 +1,7 @@
+---
+description: "Create a variable-based design system from the colors, type, effects and styles in the connected Figma file, using an organizing principle you choose, then bind the new variables to the file's nodes."
+---
+
 # /design-system - Create a Design System from Figma
 
 Create a complete design system from the connected Figma file following the correct workflow.
@@ -428,7 +432,7 @@ Full report should include:
 
 ## Reference Files
 
-- `.claude/agents/figma-variables.md` - Full agent instructions
+- `.claude/agents/design-system.md` - Full agent instructions
 - `prompts/figma-variables.md` - Quick reference
 - `prompts/quick-ref.md` - Compact API reference (~200 lines)
 - `prompts/figma-bridge.md` - Full API reference (detailed examples)

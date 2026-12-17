@@ -1,8 +1,12 @@
+---
+description: "Extract design tokens from a live website's CSS with Puppeteer and build a matching variable-based design system in Figma."
+---
+
 # /design-system-website - Create a Design System from a Website
 
 Extract CSS from a live website using Puppeteer and create a complete design system in Figma.
 
-**IMPORTANT:** For full implementation details, also read `.claude/agents/website-design-system-extractor.md`
+**IMPORTANT:** For full implementation details, also read `.claude/agents/website-extractor.md`
 
 ## Workflow
 
@@ -255,6 +259,6 @@ Show a summary of what was extracted, created, and bound:
 
 ## Reference Files
 
-- `.claude/agents/website-design-system-extractor.md` - Full agent instructions
+- `.claude/agents/website-extractor.md` - Full agent instructions
 - `prompts/website-design-system.md` - Website extraction workflow
 - `bridge-server/src/services/websiteExtractor.ts` - Puppeteer extraction logic

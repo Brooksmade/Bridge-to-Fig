@@ -1,6 +1,6 @@
 ---
 name: design-to-dev
-description: Full design-to-development pipeline orchestrator — audits a file, builds/validates the design system, componentizes, runs QA, and produces the engineering handoff. Chains the other agents; use for "take this design to dev-ready" requests. Replaces the former design-to-dev-orchestrator and frame-analyzer-orchestrator agents.
+description: Full design-to-development pipeline orchestrator — audits a file, builds/validates the design system, componentizes, runs QA, and produces the engineering handoff. Chains the other agents; use for "take this design to dev-ready" requests.
 model: inherit
 ---
 

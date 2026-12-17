@@ -1,8 +1,12 @@
+---
+description: "Audit Figma designs for WCAG AA or AAA compliance (color contrast, touch targets, text size, focus states, heading order) through the Bridge, and report the issues as Markdown, as annotation frames in the file, or both."
+---
+
 # /accessibility-audit - WCAG Accessibility Audit
 
 Audit designs for WCAG compliance including color contrast, touch targets, text sizing, focus states, and heading hierarchy.
 
-**IMPORTANT:** For full implementation details, also read `.claude/agents/accessibility-auditor.md`
+**IMPORTANT:** For full implementation details, also read `.claude/agents/design-qa.md`
 
 ## Workflow
 
@@ -115,6 +119,6 @@ For each failing element, provide:
 
 ## Reference Files
 
-- `.claude/agents/accessibility-auditor.md` - Full agent instructions
+- `.claude/agents/design-qa.md` - Full agent instructions
 - `prompts/quick-ref.md` - Compact API reference (~200 lines)
 - `prompts/figma-bridge.md` - Full API reference (detailed examples)

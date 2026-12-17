@@ -1,6 +1,6 @@
 ---
 name: component-builder
-description: Builds and maintains Figma components and component libraries — componentize existing designs, create variant sets, wire component properties, bind variables, replace originals with instances. Replaces the former component-creator and component-library-orchestrator agents.
+description: Builds and maintains Figma components and component libraries — componentize existing designs, create variant sets, wire component properties, bind variables, replace originals with instances.
 model: inherit
 ---
 

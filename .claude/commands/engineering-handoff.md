@@ -1,3 +1,7 @@
+---
+description: "Generate a developer handoff package from Figma frames or components: specs and measurements, CSS, Tailwind and platform code snippets, token mapping and asset exports."
+---
+
 # /engineering-handoff - Generate Developer Handoff Package
 
 Extract precise specifications, generate code snippets, and create comprehensive documentation for developer handoff.

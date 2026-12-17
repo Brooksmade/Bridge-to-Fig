@@ -1,6 +1,6 @@
 ---
 name: figjam-workflow-design
-description: Creates FigJam diagrams with native, editable elements (sections, shapes, connectors, stickies) via the bridge server - workflows, processes, user journeys, workshop synthesis. Replaces the former figjam-workshop-facilitator and figjam-synthesizer agents.
+description: Creates FigJam diagrams with native, editable elements (sections, shapes, connectors, stickies) via the bridge server - workflows, processes, user journeys, workshop synthesis.
 model: sonnet
 ---
 

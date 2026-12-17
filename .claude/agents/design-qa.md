@@ -1,6 +1,6 @@
 ---
 name: design-qa
-description: Unified design QA — audits accessibility (WCAG), component quality, cross-frame consistency, naming conventions, and design-system structure. Pass a `dimensions` argument to scope the audit; replaces the former accessibility-auditor, component-qa, consistency-checker, design-system-validator, and nomenclature-enforcer agents.
+description: Unified design QA — audits accessibility (WCAG), component quality, cross-frame consistency, naming conventions, and design-system structure. Pass a `dimensions` argument to scope the audit.
 model: sonnet
 ---
 

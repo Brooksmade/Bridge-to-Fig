@@ -1,3 +1,7 @@
+---
+description: "Draw a workflow, flowchart, user journey or process map in the open FigJam board with native, editable sections, shapes and connectors through the Bridge."
+---
+
 # /figjam-workflow - Create FigJam Workflow Diagrams
 
 Create workflow diagrams, flowcharts, and process maps in FigJam using native, editable shapes.
