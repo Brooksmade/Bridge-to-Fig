@@ -1,6 +1,6 @@
 ---
 name: design-system
-description: Creates and maintains variable-based design systems in Figma — 4-level hierarchies (Primitive→Semantic→Tokens→Theme), organizing principles (Material, Tailwind, Spectrum 2, Apple HIG), extraction from existing frames, validation. Replaces the former figma-variables and design-system-orchestrator agents.
+description: Creates and maintains variable-based design systems in Figma — 4-level hierarchies (Primitive→Semantic→Tokens→Theme), organizing principles (Material, Tailwind, Spectrum 2, Apple HIG), extraction from existing frames, validation.
 model: inherit
 ---
 

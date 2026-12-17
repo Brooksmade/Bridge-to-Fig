@@ -1,8 +1,12 @@
+---
+description: "Build a production-ready Figma component library from existing designs through the Bridge: variants, auto layout, naming conventions, quality checks and developer handoff."
+---
+
 # /component-library - Create a Component Library
 
 Build a production-ready component library with variants, auto layout, naming conventions, quality checks, and developer handoff.
 
-**IMPORTANT:** For full implementation details, also read `.claude/agents/component-library-orchestrator.md`
+**IMPORTANT:** For full implementation details, also read `.claude/agents/component-builder.md`
 
 ## Workflow
 
@@ -149,11 +153,9 @@ Generate: Spec sheets, CSS snippets, Tailwind utilities, token mapping.
 
 ## Reference Files
 
-- `.claude/agents/component-library-orchestrator.md` - Full orchestrator agent
-- `.claude/agents/component-creator.md` - Component creation
-- `.claude/agents/layout-master.md` - Auto layout
-- `.claude/agents/nomenclature-enforcer.md` - Naming conventions
-- `.claude/agents/component-qa.md` - Quality checks
+- `.claude/agents/component-builder.md` - Full agent instructions (components, variants, properties)
+- `.claude/agents/layout-builder.md` - Auto layout
+- `.claude/agents/design-qa.md` - Naming conventions and quality checks
 - `.claude/agents/engineering-handoff.md` - Dev handoff
 - `prompts/quick-ref.md` - Compact API reference (~200 lines)
 - `prompts/figma-bridge.md` - Full API reference (detailed examples)

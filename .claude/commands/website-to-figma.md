@@ -1,8 +1,12 @@
+---
+description: "Capture a live website into a Figma file with the Figma MCP, optionally followed by design-system variables and styles built from the site."
+---
+
 # /website-to-figma - Capture a Website into Figma
 
 Capture a live website into a Figma file using Figma MCP, with an optional follow-up to create design system variables and styles.
 
-**IMPORTANT:** For full implementation details, also read `.claude/agents/website-to-figma.md`
+**IMPORTANT:** For full implementation details, also read `.claude/agents/website-extractor.md`
 
 ## Workflow
 
@@ -167,7 +171,7 @@ Kill the background bridge server process.
 
 ## Reference Files
 
-- `.claude/agents/website-to-figma.md` — Full agent instructions
+- `.claude/agents/website-extractor.md` — Full agent instructions
 - `prompts/quick-ref.md` — Compact API reference (~200 lines)
 - `prompts/figma-bridge.md` — Full API reference (detailed examples)
 - `bridge-server/src/services/websiteExtractor.ts` — CSS extraction logic (for design system)

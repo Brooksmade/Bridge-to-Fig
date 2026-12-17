@@ -1,8 +1,12 @@
+---
+description: "Manage typography in a Figma file: audit the fonts in use, replace font families, style individual words within text, and add hyperlinks."
+---
+
 # /typography-system - Typography Management
 
 Audit fonts, apply mixed text styles, manage font replacements, and create hyperlinks.
 
-**IMPORTANT:** For full implementation details, also read `.claude/agents/typography-specialist.md`
+**IMPORTANT:** For full implementation details, also read `.claude/agents/style-specialist.md`
 
 ## Workflow
 
@@ -138,6 +142,6 @@ curl -s -X POST http://localhost:4001/commands -H "Content-Type: application/jso
 
 ## Reference Files
 
-- `.claude/agents/typography-specialist.md` - Full agent instructions
+- `.claude/agents/style-specialist.md` - Full agent instructions
 - `prompts/quick-ref.md` - Compact API reference (~200 lines)
 - `prompts/figma-bridge.md` - Full API reference (detailed examples)

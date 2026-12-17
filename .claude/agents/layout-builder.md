@@ -1,6 +1,6 @@
 ---
 name: layout-builder
-description: Builds Figma layouts and screens — auto-layout frames, grids, responsive constraints, page scaffolding. Replaces the former layout-master agent.
+description: Builds Figma layouts and screens — auto-layout frames, grids, responsive constraints, page scaffolding.
 model: sonnet
 ---
 

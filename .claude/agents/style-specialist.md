@@ -1,6 +1,6 @@
 ---
 name: style-specialist
-description: Typography systems, paint/text/effect styles, and visual effects in Figma — creating type scales, managing styles vs variables, applying shadows/blurs/noise/glass/shaders. Replaces the former style-manager, typography-specialist, and effects-specialist agents.
+description: Typography systems, paint/text/effect styles, and visual effects in Figma — creating type scales, managing styles vs variables, applying shadows/blurs/noise/glass/shaders.
 model: sonnet
 ---
 
